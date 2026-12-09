@@ -83,6 +83,17 @@ CHANNEL_LAYERS = {
     },
 }
 
+# TiDB Cloud Serverless requires TLS. Django passes DATABASES OPTIONS
+# straight through to PyMySQL, so these are top-level connect kwargs —
+# do NOT nest them under 'ssl': {...}; PyMySQL ignores ssl_verify_*
+# inside that dict (and the dict form is deprecated).
+_DB_OPTIONS = {'charset': 'utf8mb4'}
+if os.getenv('DB_SSL', 'False') == 'True':
+    _DB_OPTIONS.update({
+        'ssl_verify_cert': True,
+        'ssl_verify_identity': True,
+    })
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
@@ -91,9 +102,7 @@ DATABASES = {
         'PASSWORD': os.getenv('DB_PASSWORD', ''),
         'HOST': os.getenv('DB_HOST', 'localhost'),
         'PORT': os.getenv('DB_PORT', '3306'),
-        'OPTIONS': {
-            'charset': 'utf8mb4',
-        },
+        'OPTIONS': _DB_OPTIONS,
     }
 }
 

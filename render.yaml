@@ -1,0 +1,35 @@
+# CampNect — Render Blueprint (free plan)
+# Put this file at the repo root, commit + push. Render auto-detects it.
+# Database is NOT in this file: TiDB Cloud Starter (free, MySQL-compatible)
+# is created separately — see the deploy guide. Do not add Render's free
+# Postgres here: it expires 30 days after creation.
+services:
+  - type: web
+    name: campnect
+    env: python
+    plan: free
+    branch: main
+    buildCommand: "pip install -r CampNect_Backend/requirements.txt"
+    startCommand: "bash start.sh"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: CSRF_TRUSTED_ORIGINS
+        value: "https://*.onrender.com"
+      - key: DB_NAME
+        value: campnect_db
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_SSL
+        value: "True"
+      # Set these in the Render dashboard after creating the TiDB cluster
+      # (Dashboard > campnect > Environment). Do NOT commit real values here.
+      #   DB_HOST, DB_USER, DB_PASSWORD
+      #   EMAIL_HOST_USER, EMAIL_HOST_PASSWORD, DEFAULT_FROM_EMAIL
+      #   SITE_URL  (set after the first deploy, to https://<your-app>.onrender.com)
