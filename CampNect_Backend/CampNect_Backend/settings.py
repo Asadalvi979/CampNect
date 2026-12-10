@@ -96,7 +96,10 @@ if os.getenv('DB_SSL', 'False') == 'True':
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
+        # TiDB Cloud backend: plain MySQL backend, but foreign keys are
+        # created in a separate statement (see tidb_backend/base.py) —
+        # TiDB rejects Django's combined ADD COLUMN + ADD CONSTRAINT form.
+        'ENGINE': 'CampNect_Backend.tidb_backend',
         'NAME': os.getenv('DB_NAME', 'campnect_db'),
         'USER': os.getenv('DB_USER', 'root'),
         'PASSWORD': os.getenv('DB_PASSWORD', ''),
