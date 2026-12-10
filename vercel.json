@@ -1,0 +1,1 @@
+{"buildCommand":"python CampNect_Backend/manage.py migrate --noinput && python CampNect_Backend/manage.py collectstatic --noinput","rewrites":[{"destination":"/api/index","source":"/(.*)"}]}

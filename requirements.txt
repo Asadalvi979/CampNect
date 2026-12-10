@@ -1,0 +1,4 @@
+# Root requirements for Vercel: Vercel's Python runtime installs from the
+# requirements.txt in the project root. The app's real list lives in
+# CampNect_Backend/requirements.txt.
+-r CampNect_Backend/requirements.txt
