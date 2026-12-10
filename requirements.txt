@@ -1,4 +1,14 @@
 # Root requirements for Vercel: Vercel's Python runtime installs from the
-# requirements.txt in the project root. The app's real list lives in
-# CampNect_Backend/requirements.txt.
--r CampNect_Backend/requirements.txt
+# requirements.txt in the project root, and its parser cannot handle "-r"
+# includes — so this is a copy of CampNect_Backend/requirements.txt.
+# Keep the two files in sync when adding or changing a package.
+Django>=6.0,<6.1
+pymysql>=1.1,<2.0
+Pillow>=12.0,<13.0
+requests>=2.31,<3.0
+python-dotenv>=1.0,<2.0
+django-ratelimit>=4.0,<5.0
+whitenoise>=6.0,<7.0
+gunicorn>=22.0,<23.0
+channels>=4.0,<5.0
+daphne>=4.0,<5.0
