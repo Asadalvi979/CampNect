@@ -16,10 +16,12 @@
     <a href="https://github.com/Asadalvi979/CampNect/blob/main/LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License">
     </a>
-    <a href="https://railway.com">
-      <img src="https://img.shields.io/badge/deploy-ready-7B2FF7?logo=railway&logoColor=white" alt="Deploy Ready">
+    <a href="https://camp-nect.vercel.app">
+      <img src="https://img.shields.io/badge/live-camp--nect.vercel.app-000000?logo=vercel&logoColor=white" alt="Live on Vercel">
     </a>
   </p>
+
+  <p>🔗 <strong>Live Demo:</strong> <a href="https://camp-nect.vercel.app">https://camp-nect.vercel.app</a></p>
 
   <br>
   <img src="https://img.shields.io/github/stars/Asadalvi979/CampNect?style=social" alt="GitHub stars">
